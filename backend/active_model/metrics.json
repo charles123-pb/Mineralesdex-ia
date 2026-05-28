@@ -1,0 +1,26 @@
+{
+    "version": "v1_7_clases_finetuned",
+    "framework": "TensorFlow",
+    "architecture": "MobileNetV2",
+    "inputSize": "224x224",
+    "totalImages": 5642,
+    "trainImages": 4514,
+    "validationImages": 1128,
+    "classes": 7,
+    "labels": [
+        "biotite",
+        "bornite",
+        "chrysocolla",
+        "malachite",
+        "muscovite",
+        "pyrite",
+        "quartz"
+    ],
+    "base_epochs": 10,
+    "fine_tune_epochs": 5,
+    "total_epochs": 15,
+    "accuracy": 92.31,
+    "val_accuracy": 82.89,
+    "loss": 0.2568,
+    "val_loss": 0.5202
+}

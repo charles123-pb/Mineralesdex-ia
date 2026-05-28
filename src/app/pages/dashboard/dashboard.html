@@ -1,0 +1,166 @@
+<section class="space-y-8">
+  <div class="bg-gradient-to-r from-slate-950 via-slate-900 to-emerald-950 rounded-3xl p-8 text-white shadow-lg">
+    <div class="max-w-4xl">
+      <p class="text-emerald-300 font-semibold mb-2">
+        Sistema inteligente mineralógico
+      </p>
+
+      <h1 class="text-4xl md:text-5xl font-black leading-tight">
+        MineralDex IA
+      </h1>
+
+      <p class="text-slate-300 mt-4 text-lg max-w-2xl">
+        Plataforma para identificar minerales mediante imágenes usando TensorFlow,
+        MobileNetV2 y fichas técnicas orientadas a Ingeniería de Minas.
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          routerLink="/scanner"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-500 text-white font-bold hover:bg-emerald-600 transition"
+        >
+          <mat-icon>photo_camera</mat-icon>
+          Iniciar escaneo
+        </a>
+
+        <a
+          routerLink="/model-info"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/10 text-white font-bold hover:bg-white/20 transition"
+        >
+          <mat-icon>memory</mat-icon>
+          Ver modelo IA
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+    <app-stat-card
+      title="Minerales registrados"
+      [value]="minerals.length"
+      icon="diamond"
+      subtitle="Clases actuales del sistema"
+      accent="emerald"
+    />
+
+    <app-stat-card
+      title="Imágenes totales"
+      [value]="modelInfo?.totalImages ?? 0"
+      icon="image"
+      subtitle="Dataset usado para entrenamiento"
+      accent="cyan"
+    />
+
+    <app-stat-card
+      title="Entrenamiento"
+      [value]="modelInfo?.trainImages ?? 0"
+      icon="model_training"
+      subtitle="Imágenes usadas para entrenar"
+      accent="amber"
+    />
+
+    <app-stat-card
+      title="Validación"
+      [value]="modelInfo?.validationImages ?? 0"
+      icon="fact_check"
+      subtitle="Imágenes usadas para validar"
+      accent="slate"
+    />
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <div class="xl:col-span-2 bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+          <mat-icon>timeline</mat-icon>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Flujo del sistema</h2>
+          <p class="text-slate-500">Proceso de identificación mineralógica</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div class="bg-slate-50 rounded-2xl p-4 text-center">
+          <mat-icon class="text-emerald-600">image</mat-icon>
+          <p class="font-bold mt-2">Imagen</p>
+          <p class="text-xs text-slate-500">Foto del mineral</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4 text-center">
+          <mat-icon class="text-cyan-600">tune</mat-icon>
+          <p class="font-bold mt-2">Preproceso</p>
+          <p class="text-xs text-slate-500">224x224</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4 text-center">
+          <mat-icon class="text-amber-600">memory</mat-icon>
+          <p class="font-bold mt-2">TensorFlow</p>
+          <p class="text-xs text-slate-500">MobileNetV2</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4 text-center">
+          <mat-icon class="text-purple-600">analytics</mat-icon>
+          <p class="font-bold mt-2">Predicción</p>
+          <p class="text-xs text-slate-500">Clase + confianza</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4 text-center">
+          <mat-icon class="text-emerald-600">article</mat-icon>
+          <p class="font-bold mt-2">MineralDex</p>
+          <p class="text-xs text-slate-500">Ficha técnica</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-700 flex items-center justify-center">
+          <mat-icon>insights</mat-icon>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Métricas IA</h2>
+          <p class="text-slate-500">Entrenamiento base</p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-slate-500">Accuracy</span>
+            <span class="font-bold">{{ modelInfo?.accuracy ?? 0 }}%</span>
+          </div>
+          <div class="h-3 rounded-full bg-slate-100 overflow-hidden">
+            <div class="h-full bg-emerald-500" [style.width.%]="modelInfo?.accuracy ?? 0"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-slate-500">Val Accuracy</span>
+            <span class="font-bold">{{ modelInfo?.valAccuracy ?? 0 }}%</span>
+          </div>
+          <div class="h-3 rounded-full bg-slate-100 overflow-hidden">
+            <div class="h-full bg-cyan-500" [style.width.%]="modelInfo?.valAccuracy ?? 0"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="bg-slate-50 rounded-2xl p-4">
+            <p class="text-xs text-slate-500">Loss</p>
+            <p class="text-xl font-black">{{ modelInfo?.loss ?? 0 }}</p>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-4">
+            <p class="text-xs text-slate-500">Val Loss</p>
+            <p class="text-xl font-black">{{ modelInfo?.valLoss ?? 0 }}</p>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-100 rounded-2xl p-4 text-sm text-amber-900">
+          Fine-tuning en proceso: si mejora la validación, se registrará como una nueva versión del modelo.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

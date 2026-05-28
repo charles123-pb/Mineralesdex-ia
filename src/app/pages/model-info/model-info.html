@@ -1,0 +1,128 @@
+<section class="space-y-6">
+  <div>
+    <h1 class="text-3xl font-black text-slate-900">Modelo IA</h1>
+    <p class="text-slate-500 mt-2">
+      Información técnica del modelo entrenado en Google Colab/Kaggle.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+          <mat-icon>memory</mat-icon>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Modelo activo</h2>
+          <p class="text-slate-500">{{ modelInfo?.version }}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-50 rounded-2xl p-4">
+          <p class="text-xs text-slate-500">Framework</p>
+          <p class="text-lg font-bold text-slate-900">{{ modelInfo?.framework }}</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4">
+          <p class="text-xs text-slate-500">Arquitectura</p>
+          <p class="text-lg font-bold text-slate-900">{{ modelInfo?.architecture }}</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4">
+          <p class="text-xs text-slate-500">Entrada</p>
+          <p class="text-lg font-bold text-slate-900">{{ modelInfo?.inputSize }}</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4">
+          <p class="text-xs text-slate-500">Archivo</p>
+          <p class="text-lg font-bold text-slate-900">{{ modelInfo?.modelFile }}</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4">
+          <p class="text-xs text-slate-500">Clases</p>
+          <p class="text-lg font-bold text-slate-900">{{ modelInfo?.classCount }}</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4">
+          <p class="text-xs text-slate-500">Épocas</p>
+          <p class="text-lg font-bold text-slate-900">{{ modelInfo?.epochs }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">Métricas</h2>
+
+      <div class="space-y-4">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Accuracy</span>
+          <span class="font-bold text-emerald-700">{{ modelInfo?.accuracy }}%</span>
+        </div>
+
+        <div class="flex justify-between">
+          <span class="text-slate-500">Val Accuracy</span>
+          <span class="font-bold text-cyan-700">{{ modelInfo?.valAccuracy }}%</span>
+        </div>
+
+        <div class="flex justify-between">
+          <span class="text-slate-500">Loss</span>
+          <span class="font-bold">{{ modelInfo?.loss }}</span>
+        </div>
+
+        <div class="flex justify-between">
+          <span class="text-slate-500">Val Loss</span>
+          <span class="font-bold">{{ modelInfo?.valLoss }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+    <h2 class="text-2xl font-bold text-slate-900 mb-4">Clases entrenadas</h2>
+
+    <div class="flex flex-wrap gap-2">
+      @for (label of modelInfo?.labels ?? []; track label) {
+        <span class="px-4 py-2 rounded-full bg-slate-100 text-slate-700 font-medium">
+          {{ label }}
+        </span>
+      }
+    </div>
+  </div>
+
+  <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+    <h2 class="text-2xl font-bold text-slate-900 mb-4">Conexión futura con Google Colab</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+      <div class="bg-slate-50 rounded-2xl p-4 text-center">
+        <mat-icon class="text-emerald-600">dataset</mat-icon>
+        <p class="font-bold mt-2">Dataset</p>
+        <p class="text-xs text-slate-500">Clases antiguas + nuevas</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-4 text-center">
+        <mat-icon class="text-cyan-600">model_training</mat-icon>
+        <p class="font-bold mt-2">Colab</p>
+        <p class="text-xs text-slate-500">Entrenamiento</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-4 text-center">
+        <mat-icon class="text-amber-600">file_present</mat-icon>
+        <p class="font-bold mt-2">Exportar</p>
+        <p class="text-xs text-slate-500">.keras + labels + metrics</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-4 text-center">
+        <mat-icon class="text-purple-600">upload_file</mat-icon>
+        <p class="font-bold mt-2">Administrador</p>
+        <p class="text-xs text-slate-500">Sube nueva versión</p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-4 text-center">
+        <mat-icon class="text-emerald-600">verified</mat-icon>
+        <p class="font-bold mt-2">Activación</p>
+        <p class="text-xs text-slate-500">Modelo activo</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,165 @@
+<section class="space-y-6 pb-24 md:pb-0">
+  <div>
+    <h1 class="text-3xl font-black text-slate-900">
+      Escáner MineralDex
+    </h1>
+    <p class="text-slate-500 mt-2">
+      Sube una imagen del mineral y el sistema generará una predicción con ficha técnica minera.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+          <mat-icon>photo_camera</mat-icon>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">
+            Imagen del mineral
+          </h2>
+          <p class="text-slate-500">
+            Formatos recomendados: JPG, PNG o WEBP
+          </p>
+        </div>
+      </div>
+
+      <div class="border-2 border-dashed border-slate-300 rounded-3xl p-6 text-center bg-slate-50">
+        <input
+          type="file"
+          accept="image/*"
+          hidden
+          #fileInput
+          (change)="onImageSelected($event)"
+        />
+
+        @if (!imagePreview) {
+          <div class="py-12">
+            <div class="w-20 h-20 mx-auto rounded-3xl bg-white shadow-sm flex items-center justify-center text-emerald-600">
+              <mat-icon class="!text-5xl !w-12 !h-12">add_photo_alternate</mat-icon>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 mt-5">
+              Sube una fotografía del mineral
+            </h3>
+
+            <p class="text-slate-500 mt-2">
+              El sistema simulará la predicción usando las clases entrenadas.
+            </p>
+
+            <button
+              mat-raised-button
+              color="primary"
+              class="!mt-6"
+              (click)="fileInput.click()"
+            >
+              Seleccionar imagen
+            </button>
+          </div>
+        }
+
+        @if (imagePreview) {
+          <div class="space-y-5">
+            <img
+              [src]="imagePreview"
+              alt="Mineral seleccionado"
+              class="w-full max-h-96 object-contain rounded-2xl bg-white shadow-sm"
+            />
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              <button
+                mat-raised-button
+                color="primary"
+                (click)="fileInput.click()"
+              >
+                Cambiar imagen
+              </button>
+
+              <button
+                mat-stroked-button
+                color="warn"
+                (click)="clearImage()"
+              >
+                Limpiar
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <button
+        mat-raised-button
+        color="accent"
+        class="!mt-6 !w-full !py-6 !text-lg"
+        [disabled]="!selectedFile || loading"
+        (click)="scanMineral()"
+      >
+        <mat-icon>search</mat-icon>
+        Escanear mineral
+      </button>
+
+      @if (loading) {
+        <div class="mt-6 bg-slate-50 rounded-3xl p-5 border border-slate-200">
+          <div class="flex items-center gap-3 mb-4">
+            <mat-icon class="text-emerald-600 animate-pulse">memory</mat-icon>
+            <div>
+              <p class="font-bold text-slate-800">Analizando imagen...</p>
+              <p class="text-sm text-slate-500">
+                Ejecutando flujo de predicción MineralDex IA.
+              </p>
+            </div>
+          </div>
+
+     @if (errorMessage) {
+  <div class="mt-6 bg-red-50 border border-red-200 rounded-3xl p-5 text-red-800">
+    <div class="flex gap-3">
+      <mat-icon class="text-red-600">error</mat-icon>
+
+      <div>
+        <p class="font-black text-red-900">
+          Imagen no válida
+        </p>
+
+        <p class="text-sm mt-1 leading-relaxed">
+          {{ errorMessage }}
+        </p>
+      </div>
+    </div>
+  </div>
+}
+
+          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+
+          <div class="mt-5 space-y-3">
+            @for (step of scanSteps; track step) {
+              <div class="flex items-center gap-3 text-sm text-slate-700">
+                <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  ✓
+                </span>
+                <span>{{ step }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div>
+      @if (!result && !loading) {
+        <app-empty-state
+          icon="diamond"
+          title="Ficha MineralDex pendiente"
+          message="Sube una imagen y ejecuta el escaneo para registrar un mineral identificado."
+        />
+      }
+
+      @if (result) {
+        <app-mineral-dex-card
+          [mineral]="result.mineralInfo"
+          [prediction]="result.prediction"
+        />
+      }
+    </div>
+  </div>
+</section>

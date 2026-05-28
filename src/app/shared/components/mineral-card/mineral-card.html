@@ -1,0 +1,42 @@
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 hover:shadow-lg transition h-full">
+  <div class="flex items-start justify-between gap-3">
+    <div>
+      <p class="text-xs font-bold text-emerald-600">{{ mineral.dexCode }}</p>
+      <h3 class="text-2xl font-bold text-slate-900 mt-1">{{ mineral.name }}</h3>
+      <p class="text-sm text-slate-500 italic">{{ mineral.label }}</p>
+    </div>
+
+    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+      <mat-icon>diamond</mat-icon>
+    </div>
+  </div>
+
+  <div class="mt-5 grid grid-cols-1 gap-3 text-sm">
+    <div class="flex justify-between gap-3">
+      <span class="text-slate-500">Fórmula</span>
+      <span class="font-semibold text-slate-800 text-right">{{ mineral.formula ?? 'No registrado' }}</span>
+    </div>
+
+    <div class="flex justify-between gap-3">
+      <span class="text-slate-500">Grupo</span>
+      <span class="font-semibold text-slate-800 text-right">{{ mineral.group ?? 'No registrado' }}</span>
+    </div>
+
+    <div class="flex justify-between gap-3">
+      <span class="text-slate-500">Sistema</span>
+      <span class="font-semibold text-slate-800 text-right">{{ mineral.crystalSystem ?? 'No registrado' }}</span>
+    </div>
+  </div>
+
+  <p class="text-sm text-slate-600 mt-5 leading-relaxed">
+    {{ mineral.miningImportance }}
+  </p>
+
+  <div class="mt-5 flex flex-wrap gap-2">
+    @for (tag of mineral.tags ?? []; track tag) {
+      <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">
+        {{ tag }}
+      </span>
+    }
+  </div>
+</div>

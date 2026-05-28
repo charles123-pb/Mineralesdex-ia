@@ -1,0 +1,74 @@
+<aside class="hidden md:flex w-72 min-h-screen bg-slate-950 text-white flex-col sticky top-0">
+  <div class="p-6">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-500 flex items-center justify-center shadow-lg">
+        <mat-icon>diamond</mat-icon>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-black leading-tight">MineralDex IA</h2>
+        <p class="text-xs text-slate-400">Panel administrador</p>
+      </div>
+    </div>
+  </div>
+
+  <mat-divider class="!border-slate-800"></mat-divider>
+
+  <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+    @for (item of menuItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="bg-emerald-500 text-white shadow-lg shadow-emerald-950/30"
+        [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+        class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-300 hover:bg-slate-800 hover:text-white transition-all duration-200"
+      >
+        <mat-icon class="!text-xl">{{ item.icon }}</mat-icon>
+        <span class="font-semibold">{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+
+  <div class="p-4">
+    <div class="rounded-3xl bg-slate-900 border border-slate-800 p-4">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+        <p class="text-sm font-bold text-slate-200">Backend conectado</p>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div class="flex justify-between gap-3">
+          <span class="text-slate-400">Modelo</span>
+          <span class="font-bold text-emerald-300">Activo</span>
+        </div>
+
+        <div class="flex justify-between gap-3">
+          <span class="text-slate-400">Clases</span>
+          <span class="font-bold text-cyan-300">{{ modelInfo?.classCount ?? 0 }}</span>
+        </div>
+
+        <div class="flex justify-between gap-3">
+          <span class="text-slate-400">Versión</span>
+          <span class="font-bold text-amber-300 text-right">
+            {{ modelInfo?.version ?? 'Cargando...' }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="md:hidden fixed bottom-4 left-3 right-3 z-50">
+  <nav class="bg-slate-950 text-white rounded-3xl shadow-2xl border border-slate-800 p-2 grid grid-cols-5 gap-1">
+    @for (item of menuItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="bg-emerald-500 text-white"
+        [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+        class="flex flex-col items-center justify-center gap-1 py-2 rounded-2xl text-slate-300 hover:bg-slate-800 transition"
+      >
+        <mat-icon class="!text-xl">{{ item.icon }}</mat-icon>
+        <span class="text-[10px] font-medium leading-none">{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+</div>

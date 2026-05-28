@@ -1,0 +1,113 @@
+<section class="space-y-6 pb-24 md:pb-0">
+  <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+    <div>
+      <p class="text-emerald-600 font-semibold">
+        Colección mineralógica
+      </p>
+
+      <h1 class="text-3xl font-black text-slate-900 mt-1">
+        MineralDex
+      </h1>
+
+      <p class="text-slate-500 mt-2 max-w-2xl">
+        Consulta los minerales registrados en el sistema, sus propiedades físicas,
+        cristalográficas y su importancia minera.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 px-5 py-4 shadow-sm">
+      <p class="text-sm text-slate-500">Minerales registrados</p>
+      <p class="text-3xl font-black text-emerald-700">{{ minerals.length }}</p>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+      <mat-form-field appearance="outline" class="lg:col-span-2">
+        <mat-label>Buscar mineral</mat-label>
+        <input
+          matInput
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="applyFilters()"
+          placeholder="Ejemplo: pirita, cuarzo, sulfuro..."
+        />
+        <mat-icon matPrefix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Grupo mineralógico</mat-label>
+        <mat-select
+          [(ngModel)]="selectedGroup"
+          (selectionChange)="applyFilters()"
+        >
+          <mat-option value="all">Todos</mat-option>
+
+          @for (group of groups; track group) {
+            <mat-option [value]="group">
+              {{ group }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Sistema cristalino</mat-label>
+        <mat-select
+          [(ngModel)]="selectedCrystalSystem"
+          (selectionChange)="applyFilters()"
+        >
+          <mat-option value="all">Todos</mat-option>
+
+          @for (system of crystalSystems; track system) {
+            <mat-option [value]="system">
+              {{ system }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mt-2">
+      <p class="text-sm text-slate-500">
+        Mostrando
+        <strong class="text-slate-800">{{ filteredMinerals.length }}</strong>
+        de
+        <strong class="text-slate-800">{{ minerals.length }}</strong>
+        minerales.
+      </p>
+
+      <button
+        type="button"
+        class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition"
+        (click)="clearFilters()"
+      >
+        Limpiar filtros
+      </button>
+    </div>
+  </div>
+
+  @if (filteredMinerals.length > 0) {
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+      @for (mineral of filteredMinerals; track mineral.label) {
+        <app-mineral-card [mineral]="mineral" />
+      }
+    </div>
+  } @else {
+    <app-empty-state
+      icon="search_off"
+      title="No se encontraron minerales"
+      message="Prueba con otro nombre, grupo mineralógico o sistema cristalino."
+    />
+  }
+
+  <div class="bg-amber-50 border border-amber-100 rounded-3xl p-5 text-amber-900">
+    <div class="flex gap-3">
+      <mat-icon>tips_and_updates</mat-icon>
+      <p class="leading-relaxed">
+        Esta colección es adaptable. Cuando se agreguen nuevas clases al modelo,
+        solo será necesario registrar su ficha mineralógica y aparecerán automáticamente
+        en la MineralDex.
+      </p>
+    </div>
+  </div>
+</section>

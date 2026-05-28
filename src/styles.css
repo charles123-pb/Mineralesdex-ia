@@ -1,1 +1,19 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+html,
+body {
+  min-height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #f1f5f9;
+}
+
+.mat-mdc-card {
+  border-radius: 1.25rem !important;
+}

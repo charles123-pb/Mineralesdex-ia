@@ -1,0 +1,155 @@
+<section class="space-y-6 pb-24 md:pb-0">
+  <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+    <div>
+      <p class="text-emerald-600 font-semibold">
+        Registro de análisis
+      </p>
+
+      <h1 class="text-3xl font-black text-slate-900 mt-1">
+        Historial
+      </h1>
+
+      <p class="text-slate-500 mt-2 max-w-2xl">
+        Aquí se guardan los minerales escaneados desde el módulo MineralDex.
+        En esta versión se almacenan localmente en el navegador.
+      </p>
+    </div>
+
+    @if (history.length > 0) {
+      <button
+        mat-stroked-button
+        color="warn"
+        (click)="clearHistory()"
+      >
+        <mat-icon>delete</mat-icon>
+        Limpiar historial
+      </button>
+    }
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm text-slate-500">Análisis realizados</p>
+          <p class="text-3xl font-black text-slate-900 mt-1">{{ history.length }}</p>
+        </div>
+
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+          <mat-icon>history</mat-icon>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm text-slate-500">Último resultado</p>
+          <p class="text-xl font-black text-slate-900 mt-1">
+            {{ history[0]?.mineralName ?? 'Sin datos' }}
+          </p>
+        </div>
+
+        <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-700 flex items-center justify-center">
+          <mat-icon>diamond</mat-icon>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm text-slate-500">Modelo usado</p>
+          <p class="text-sm font-black text-slate-900 mt-1">
+            {{ history[0]?.modelVersion ?? 'Sin modelo' }}
+          </p>
+        </div>
+
+        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center">
+          <mat-icon>memory</mat-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (history.length > 0) {
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="p-5 border-b border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-900">
+          Análisis guardados
+        </h2>
+        <p class="text-slate-500">
+          Resultados generados por el escáner mineralógico.
+        </p>
+      </div>
+
+      <div class="divide-y divide-slate-100">
+        @for (record of history; track record.id) {
+          <div class="p-5 flex flex-col lg:flex-row lg:items-center gap-5 hover:bg-slate-50 transition">
+            <div class="w-full lg:w-28 h-28 rounded-2xl bg-slate-100 overflow-hidden flex items-center justify-center shrink-0">
+              @if (record.imagePreview) {
+                <img
+                  [src]="record.imagePreview"
+                  alt="Imagen analizada"
+                  class="w-full h-full object-cover"
+                />
+              } @else {
+                <mat-icon class="text-slate-400 !text-4xl !w-10 !h-10">image</mat-icon>
+              }
+            </div>
+
+            <div class="flex-1">
+              <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                <div>
+                  <p class="text-xs font-bold text-emerald-600">
+                    {{ record.dexCode }}
+                  </p>
+
+                  <h3 class="text-2xl font-black text-slate-900">
+                    {{ record.mineralName }}
+                  </h3>
+
+                  <p class="text-sm text-slate-500 italic">
+                    {{ record.mineralLabel }}
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-sm font-bold">
+                    {{ record.confidence }}% confianza
+                  </span>
+
+                  <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-sm font-bold">
+                    {{ record.status }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 text-sm">
+                <div class="bg-slate-50 rounded-2xl p-3">
+                  <p class="text-xs text-slate-500">Fecha</p>
+                  <p class="font-semibold text-slate-800">
+                    {{ formatDate(record.date) }}
+                  </p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-3">
+                  <p class="text-xs text-slate-500">Versión del modelo</p>
+                  <p class="font-semibold text-slate-800">
+                    {{ record.modelVersion }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <app-empty-state
+      icon="history"
+      title="No hay análisis todavía"
+      message="Cuando escanees un mineral, el resultado aparecerá en esta sección."
+    />
+  }
+</section>
