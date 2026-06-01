@@ -1,26 +1,46 @@
 {
-    "version": "v1_7_clases_finetuned",
+    "version": "v2_8_clases_no_mineral",
     "framework": "TensorFlow",
     "architecture": "MobileNetV2",
     "inputSize": "224x224",
-    "totalImages": 5642,
-    "trainImages": 4514,
-    "validationImages": 1128,
-    "classes": 7,
+    "totalImages": 1951,
+    "classes": 8,
     "labels": [
         "biotite",
         "bornite",
         "chrysocolla",
         "malachite",
         "muscovite",
+        "no_mineral",
         "pyrite",
         "quartz"
     ],
+    "classCounts": {
+        "biotite": 68,
+        "bornite": 170,
+        "chrysocolla": 163,
+        "malachite": 234,
+        "muscovite": 77,
+        "no_mineral": 1000,
+        "pyrite": 98,
+        "quartz": 141
+    },
+    "classWeights": {
+        "0": 3.5863970588235294,
+        "1": 1.4345588235294118,
+        "2": 1.4961656441717792,
+        "3": 1.0422008547008548,
+        "4": 3.167207792207792,
+        "5": 0.243875,
+        "6": 2.4885204081632653,
+        "7": 1.7296099290780143
+    },
     "base_epochs": 10,
     "fine_tune_epochs": 5,
     "total_epochs": 15,
-    "accuracy": 92.31,
-    "val_accuracy": 82.89,
-    "loss": 0.2568,
-    "val_loss": 0.5202
+    "accuracy": 89.49,
+    "val_accuracy": 89.49,
+    "loss": 0.3121,
+    "val_loss": 0.3121,
+    "note": "Modelo entrenado con 7 minerales y clase no_mineral usando class_weight."
 }

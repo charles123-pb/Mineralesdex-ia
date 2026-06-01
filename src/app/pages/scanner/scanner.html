@@ -4,7 +4,7 @@
       Escáner MineralDex
     </h1>
     <p class="text-slate-500 mt-2">
-      Sube una imagen del mineral y el sistema generará una predicción con ficha técnica minera.
+      Sube una imagen o usa la cámara para detectar el mineral con IA.
     </p>
   </div>
 
@@ -34,32 +34,77 @@
           (change)="onImageSelected($event)"
         />
 
-        @if (!imagePreview) {
+        @if (cameraActive) {
+          <div class="space-y-5">
+            <video
+              #video
+              autoplay
+              playsinline
+              muted
+              class="w-full max-h-96 object-contain rounded-2xl bg-black shadow-sm"
+            ></video>
+
+            <canvas #canvas class="hidden"></canvas>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+              <button
+                mat-raised-button
+                color="primary"
+                (click)="captureImage()"
+              >
+                <mat-icon>center_focus_strong</mat-icon>
+                Capturar imagen
+              </button>
+
+              <button
+                mat-stroked-button
+                color="warn"
+                (click)="stopCamera()"
+              >
+                <mat-icon>videocam_off</mat-icon>
+                Apagar cámara
+              </button>
+            </div>
+          </div>
+        }
+
+        @if (!cameraActive && !imagePreview) {
           <div class="py-12">
             <div class="w-20 h-20 mx-auto rounded-3xl bg-white shadow-sm flex items-center justify-center text-emerald-600">
               <mat-icon class="!text-5xl !w-12 !h-12">add_photo_alternate</mat-icon>
             </div>
 
             <h3 class="text-xl font-bold text-slate-800 mt-5">
-              Sube una fotografía del mineral
+              Sube una fotografía o usa la cámara
             </h3>
 
             <p class="text-slate-500 mt-2">
-              El sistema simulará la predicción usando las clases entrenadas.
+              El sistema analizará la imagen usando el modelo entrenado.
             </p>
 
-            <button
-              mat-raised-button
-              color="primary"
-              class="!mt-6"
-              (click)="fileInput.click()"
-            >
-              Seleccionar imagen
-            </button>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center mt-6">
+              <button
+                mat-raised-button
+                color="primary"
+                (click)="fileInput.click()"
+              >
+                <mat-icon>upload</mat-icon>
+                Seleccionar imagen
+              </button>
+
+              <button
+                mat-stroked-button
+                color="primary"
+                (click)="startCamera()"
+              >
+                <mat-icon>videocam</mat-icon>
+                Encender cámara
+              </button>
+            </div>
           </div>
         }
 
-        @if (imagePreview) {
+        @if (!cameraActive && imagePreview) {
           <div class="space-y-5">
             <img
               [src]="imagePreview"
@@ -73,7 +118,17 @@
                 color="primary"
                 (click)="fileInput.click()"
               >
+                <mat-icon>upload</mat-icon>
                 Cambiar imagen
+              </button>
+
+              <button
+                mat-stroked-button
+                color="primary"
+                (click)="startCamera()"
+              >
+                <mat-icon>videocam</mat-icon>
+                Usar cámara
               </button>
 
               <button
@@ -81,6 +136,7 @@
                 color="warn"
                 (click)="clearImage()"
               >
+                <mat-icon>delete</mat-icon>
                 Limpiar
               </button>
             </div>
@@ -111,24 +167,6 @@
             </div>
           </div>
 
-     @if (errorMessage) {
-  <div class="mt-6 bg-red-50 border border-red-200 rounded-3xl p-5 text-red-800">
-    <div class="flex gap-3">
-      <mat-icon class="text-red-600">error</mat-icon>
-
-      <div>
-        <p class="font-black text-red-900">
-          Imagen no válida
-        </p>
-
-        <p class="text-sm mt-1 leading-relaxed">
-          {{ errorMessage }}
-        </p>
-      </div>
-    </div>
-  </div>
-}
-
           <mat-progress-bar mode="indeterminate"></mat-progress-bar>
 
           <div class="mt-5 space-y-3">
@@ -143,6 +181,24 @@
           </div>
         </div>
       }
+
+      @if (errorMessage) {
+        <div class="mt-6 bg-red-50 border border-red-200 rounded-3xl p-5 text-red-800">
+          <div class="flex gap-3">
+            <mat-icon class="text-red-600">error</mat-icon>
+
+            <div>
+              <p class="font-black text-red-900">
+                Imagen no válida
+              </p>
+
+              <p class="text-sm mt-1 leading-relaxed">
+                {{ errorMessage }}
+              </p>
+            </div>
+          </div>
+        </div>
+      }
     </div>
 
     <div>
@@ -150,7 +206,7 @@
         <app-empty-state
           icon="diamond"
           title="Ficha MineralDex pendiente"
-          message="Sube una imagen y ejecuta el escaneo para registrar un mineral identificado."
+          message="Sube una imagen o captura con la cámara para registrar un mineral identificado."
         />
       }
 
